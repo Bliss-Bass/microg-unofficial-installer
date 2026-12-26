@@ -1,0 +1,11 @@
+{
+  "package_name": "com.google.android.gms",
+  "name": "App Store Backend",
+  "category": "core",
+  "delivery": "zip",
+  "version_code": 252432034,
+  "version_name": "0.3.17.252432",
+  "summary": "microG GmsCore, FakeStore, and GSF proxy from the unofficial installer",
+  "image_default": false,
+  "channel": "lineout-24.0"
+}

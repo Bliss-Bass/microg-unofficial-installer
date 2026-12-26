@@ -18,6 +18,8 @@
 /.lesshst
 /.wget-hsts
 __pycache__/
+packaging/out/
+
 .mypy_cache/
 .DS_Store
 Thumbs.db
