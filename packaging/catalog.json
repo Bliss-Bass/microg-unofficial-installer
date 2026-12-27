@@ -11,7 +11,7 @@
   "privileged": true,
   "partition": "system",
   "reboot": true,
-  "description": "MicroG App Store backend installs GmsCore, FakeStore, and the GSF proxy from the unofficial installer. Use it when apps need Play services and account APIs without the proprietary Google package set. Do not install this beside the Google Play Store backend.",
+  "description": "MicroG App Store backend installs GmsCore, FakeStore, and the GSF proxy from the unofficial installer. Use it when apps need Play services and account APIs without the proprietary Google package set. MicroG and Google Play cannot both be installed; remove the Google Play backend first.",
   "changelog": "Store zip now grants Self-Check permissions and can be removed cleanly.",
   "settings_activity": "org.microg.gms.ui.SettingsActivityLink",
   "conflicts_with": ["com.android.vending"]
