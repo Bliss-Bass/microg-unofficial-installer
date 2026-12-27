@@ -1,0 +1,9 @@
+# Re-apply microG Self-Check grants after PackageManager scans the priv-apps.
+service microg_store_grant /system/bin/sh /system/etc/microg/grant.sh
+    user root
+    group root
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start microg_store_grant
