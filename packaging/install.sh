@@ -16,6 +16,7 @@ install_priv() {
     pkg_dir="$1"
     apk_name="$2"
     mkdir -p "/system/priv-app/$pkg_dir"
+    chmod 755 "/system/priv-app/$pkg_dir"
     cp -f "$SRC/$apk_name" "/system/priv-app/$pkg_dir/$apk_name"
     chmod 644 "/system/priv-app/$pkg_dir/$apk_name"
     chown root:root "/system/priv-app/$pkg_dir/$apk_name" 2>/dev/null || true
@@ -25,6 +26,7 @@ install_etc() {
     src_name="$1"
     dest_dir="$2"
     mkdir -p "/system/etc/$dest_dir"
+    chmod 755 "/system/etc/$dest_dir"
     cp -f "$SRC/$src_name" "/system/etc/$dest_dir/$src_name"
     chmod 644 "/system/etc/$dest_dir/$src_name"
 }

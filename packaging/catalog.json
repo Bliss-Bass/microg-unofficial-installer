@@ -7,5 +7,8 @@
   "version_name": "0.3.17.252432",
   "summary": "microG GmsCore, FakeStore, and GSF proxy from the unofficial installer",
   "image_default": false,
-  "channel": "lineout-24.0"
+  "channel": "lineout-24.0",
+  "privileged": true,
+  "partition": "system",
+  "reboot": true
 }
