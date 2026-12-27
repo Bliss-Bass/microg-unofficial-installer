@@ -1,7 +1,7 @@
 {
   "package_name": "com.google.android.gms",
   "name": "App Store Backend",
-  "category": "core",
+  "category": "backend",
   "delivery": "zip",
   "version_code": 252432034,
   "version_name": "0.3.17.252432",
