@@ -17,9 +17,15 @@ need() {
     fi
 }
 
+AURORA_APK="$ROOT/packaging/prebuilts/AuroraStore.apk"
+if [ "${FETCH_AURORA_STORE:-1}" = "1" ] || [ ! -f "$AURORA_APK" ]; then
+    bash "$ROOT/packaging/fetch_aurora_store.sh" "$AURORA_APK"
+fi
+
 need "$ORIGIN/priv-app/GmsCore.apk"
 need "$ORIGIN/priv-app/FakeStore.apk"
 need "$ORIGIN/priv-app/GsfProxyA5K.apk"
+need "$AURORA_APK"
 need "$ORIGIN/etc/permissions/privapp-permissions-GmsCore.xml"
 need "$ORIGIN/etc/permissions/privapp-permissions-FakeStore.xml"
 need "$ORIGIN/etc/default-permissions/default-permissions-GmsCore.xml"
@@ -48,6 +54,7 @@ cp -f "$ROOT/packaging/microg_store.rc" "$STAGE/microg_store.rc"
 cp -f "$ORIGIN/priv-app/GmsCore.apk" "$STAGE/GmsCore.apk"
 cp -f "$ORIGIN/priv-app/FakeStore.apk" "$STAGE/FakeStore.apk"
 cp -f "$ORIGIN/priv-app/GsfProxyA5K.apk" "$STAGE/GsfProxy.apk"
+cp -f "$AURORA_APK" "$STAGE/AuroraStore.apk"
 cp -f "$ORIGIN/etc/permissions/privapp-permissions-GmsCore.xml" "$STAGE/"
 cp -f "$ORIGIN/etc/permissions/privapp-permissions-FakeStore.xml" "$STAGE/"
 cp -f "$ORIGIN/etc/default-permissions/default-permissions-GmsCore.xml" "$STAGE/"
@@ -58,7 +65,9 @@ python3 - "$ROOT/packaging/catalog.json" "$OUT_DIR/com.google.android.gms.json" 
 import json, sys
 src, dest, version_code, version_name = sys.argv[1:]
 meta = json.loads(open(src, encoding="utf-8").read())
-meta["version_code"] = int(version_code)
+gms_code = int(version_code)
+pack_code = int(meta.get("version_code") or 0)
+meta["version_code"] = max(gms_code, pack_code)
 if version_name:
     meta["version_name"] = version_name
 open(dest, "w", encoding="utf-8").write(json.dumps(meta, indent=2) + "\n")

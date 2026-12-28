@@ -24,6 +24,16 @@ install_priv() {
     chown root:root "/system/priv-app/$pkg_dir/$apk_name" 2>/dev/null || true
 }
 
+install_app() {
+    pkg_dir="$1"
+    apk_name="$2"
+    mkdir -p "/system/app/$pkg_dir"
+    chmod 755 "/system/app/$pkg_dir"
+    cp -f "$SRC/$apk_name" "/system/app/$pkg_dir/$apk_name"
+    chmod 644 "/system/app/$pkg_dir/$apk_name"
+    chown root:root "/system/app/$pkg_dir/$apk_name" 2>/dev/null || true
+}
+
 install_etc() {
     src_name="$1"
     dest_dir="$2"
@@ -67,6 +77,7 @@ remount_rw
 install_priv GmsCore GmsCore.apk
 install_priv FakeStore FakeStore.apk
 install_priv GsfProxy GsfProxy.apk
+install_app AuroraStore AuroraStore.apk
 
 TMP_XML="/data/local/tmp/microg-perm-xml"
 mkdir -p "$TMP_XML"

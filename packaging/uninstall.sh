@@ -11,6 +11,8 @@ remount_rw() {
 
 remount_rw
 rm -rf /system/priv-app/GmsCore /system/priv-app/FakeStore /system/priv-app/GsfProxy
+rm -rf /system/app/AuroraStore
+pm uninstall com.aurora.store >/dev/null 2>&1 || true
 rm -f /system/etc/permissions/privapp-permissions-GmsCore.xml
 rm -f /system/etc/permissions/privapp-permissions-FakeStore.xml
 rm -f /system/etc/default-permissions/default-permissions-GmsCore.xml

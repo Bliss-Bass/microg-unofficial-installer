@@ -28,6 +28,7 @@ SDK="${SDK:-0}"
 
 wait_for_pkg com.google.android.gms || exit 0
 wait_for_pkg com.android.vending || true
+wait_for_pkg com.aurora.store || true
 
 for perm in \
     android.permission.ACCESS_COARSE_LOCATION \
@@ -58,13 +59,16 @@ fi
 if [ "$SDK" -ge 33 ]; then
     grant_one com.google.android.gms android.permission.POST_NOTIFICATIONS
     grant_one com.android.vending android.permission.POST_NOTIFICATIONS
+    grant_one com.aurora.store android.permission.POST_NOTIFICATIONS
     grant_one com.google.android.gms android.permission.READ_MEDIA_IMAGES
     grant_one com.google.android.gms android.permission.READ_MEDIA_VIDEO
     grant_one com.google.android.gms android.permission.READ_MEDIA_AUDIO
 fi
 
 appops set com.google.android.gms SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 || true
+appops set com.aurora.store REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
 dumpsys deviceidle whitelist +com.google.android.gms >/dev/null 2>&1 || true
 dumpsys deviceidle whitelist +com.android.vending >/dev/null 2>&1 || true
+dumpsys deviceidle whitelist +com.aurora.store >/dev/null 2>&1 || true
 
 echo "microG runtime permissions granted"
